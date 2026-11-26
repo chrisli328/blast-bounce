@@ -29,8 +29,28 @@
     const IMG = {};
     const A = n => 'assets/' + n + '.png';
     function loadAll() {
-        return Promise.all(ASSETS.map(n => new Promise(res => { const im = new Image(); im.onload = im.onerror = () => res(); im.src = A(n); IMG[n] = im; })));
+        return Promise.all(ASSETS.map(n => new Promise(res => {
+            const im = new Image();
+            let tries = 0;
+            im.onload = () => res();
+            im.onerror = () => { if (++tries > 2)
+                return res(); setTimeout(() => { im.src = A(n) + '?retry=' + tries; }, 400 * tries); };
+            im.src = A(n);
+            IMG[n] = im;
+        })));
     }
+    const retryImg = (t) => {
+        const k = +(t.dataset.retry || 0);
+        if (k >= 2 || !/assets\//.test(t.src))
+            return;
+        t.dataset.retry = k + 1;
+        setTimeout(() => { t.src = t.src.split('?')[0] + '?retry=' + (k + 1); }, 400 * (k + 1));
+    };
+    addEventListener('error', (e) => { if (e.target instanceof HTMLImageElement)
+        retryImg(e.target); }, true);
+    for (const t of document.images)
+        if (t.complete && !t.naturalWidth)
+            retryImg(t);
     const prefs = (() => { try {
         return JSON.parse(localStorage.getItem(PREF_KEY) || '{}');
     }
