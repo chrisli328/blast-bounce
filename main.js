@@ -28,11 +28,13 @@
         ASSETS.push('b_' + k + '_1', 'b_' + k + '_2', 'b_' + k + '_3');
     const IMG = {};
     const A = n => 'assets/' + n + '.png';
+    const CSS_IMG = ['panel', 'bottom_bg', 'btn_wood', 'btn_slate', 'tile_green'];
     function loadAll() {
         return Promise.all(ASSETS.map(n => new Promise(res => {
             const im = new Image();
             let tries = 0;
-            im.onload = () => res();
+            im.onload = () => { if (CSS_IMG.includes(n))
+                document.documentElement.style.setProperty('--u-' + n, `url("${im.src}#ok")`); res(); };
             im.onerror = () => { if (++tries > 2)
                 return res(); setTimeout(() => { im.src = A(n) + '?retry=' + tries; }, 400 * tries); };
             im.src = A(n);

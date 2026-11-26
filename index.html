@@ -12,6 +12,9 @@
 <meta property="og:url" content="https://chrisli328.github.io/blast-bounce/">
 <meta name="twitter:card" content="summary_large_image">
 <style>
+
+  :root { --u-panel: url(assets/panel.png); --u-bottom_bg: url(assets/bottom_bg.png); --u-btn_wood: url(assets/btn_wood.png); --u-btn_slate: url(assets/btn_slate.png); --u-tile_green: url(assets/tile_green.png); }
+  #loadFail { position: fixed; left: 50%; top: 40%; transform: translate(-50%, -50%); z-index: 99; padding: 14px 20px; border-radius: 12px; background: #2b1512; color: #fff; font: 800 16px/1.3 system-ui, sans-serif; text-align: center; box-shadow: 0 6px 20px rgba(0,0,0,.5); cursor: pointer; }
   html, body { margin: 0; height: 100%; background: #0d1322; overflow: hidden; touch-action: manipulation;
     -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
   #app { position: absolute; left: 50%; top: 50%; width: 390px; height: 844px; overflow: hidden;
@@ -80,7 +83,7 @@
 
 
   #board { position: absolute; left: 4px; top: 114px; width: 382px; height: 382px; box-sizing: border-box;
-    border-style: solid; border-width: 11px; border-image: url(assets/panel.png) 30 fill / 11px stretch; }
+    border-style: solid; border-width: 11px; border-image: var(--u-panel) 30 fill / 11px stretch; }
   #arena { position: absolute; left: 15px; top: 125px; width: 360px; height: 360px; }
   #banner { position: absolute; left: 0; width: 390px; top: 268px; text-align: center; font-size: 34px; pointer-events: none; opacity: 0; transform: scale(.6); transition: opacity .2s, transform .25s cubic-bezier(.3,1.6,.5,1); }
   #banner.on { opacity: 1; transform: scale(1); }
@@ -123,7 +126,7 @@
   #mWorld.t-lava #wPrev { box-shadow: 0 0 0 5px #2a0d08, 0 0 0 8px #ff7a3a, 0 0 34px 8px rgba(255,110,40,.5); }
   #wPrevC { width: 250px; height: 250px; display: block; }
   #wNote { top: 438px; font-size: 13.5px; color: #dce6ff; }
-  #wGift { position: absolute; left: 95px; top: 468px; width: 200px; height: 132px; box-sizing: border-box; border-style: solid; border-width: 11px; border-image: url(assets/panel.png) 30 fill / 11px stretch; color: #2b2017; }
+  #wGift { position: absolute; left: 95px; top: 468px; width: 200px; height: 132px; box-sizing: border-box; border-style: solid; border-width: 11px; border-image: var(--u-panel) 30 fill / 11px stretch; color: #2b2017; }
   #wGift .lab { position: absolute; left: 0; right: 0; top: -2px; text-align: center; font-size: 13px; color: #8a7a62; }
   #wGift .tile { position: absolute; left: 8px; top: 20px; width: 70px; height: 74px; }
   #wGift .tile .bg { position: absolute; inset: 0; width: 70px; height: 74px; }
@@ -137,7 +140,7 @@
   .qa #wRays, .qa #wTap, .qa #mWorld.on #wPrev, .qa #mWorld.on #wGift { animation: none; }
 
 
-  #bottom { position: absolute; left: 0; top: 498px; width: 390px; height: 288px; background: url(assets/bottom_bg.png) center top / 390px auto repeat-y; box-shadow: inset 0 6px 8px rgba(0,0,0,.45); }
+  #bottom { position: absolute; left: 0; top: 498px; width: 390px; height: 288px; background: var(--u-bottom_bg) center top / 390px auto repeat-y; box-shadow: inset 0 6px 8px rgba(0,0,0,.45); }
   #shellSlot { position: absolute; left: 12px; top: 508px; width: 78px; height: 144px; }
   #shellSlot .bg { position: absolute; inset: 0; width: 78px; height: 144px; }
   #shellSlot .rim { position: absolute; inset: 5px; border-radius: 6px; box-shadow: inset 0 0 0 3px var(--rc, #a7b0ba); }
@@ -210,9 +213,9 @@
   #autoBtn.pop { animation: popin .5s cubic-bezier(.3,1.7,.5,1); }
 
   #app.cabwide #wsBtn, #app.cabwide #autoBtn { border-style: solid; border-width: 6px; box-sizing: border-box; filter: drop-shadow(0 2px 0 rgba(0,0,0,.55)); }
-  #app.cabwide #wsBtn { border-image: url(assets/btn_wood.png) 46 fill / 6px stretch; }
-  #app.cabwide #autoBtn { border-image: url(assets/btn_slate.png) 40 fill / 6px stretch; }
-  #app.cabwide #autoBtn.on:not(.held) { border-image: url(assets/tile_green.png) 34 fill / 6px stretch; }
+  #app.cabwide #wsBtn { border-image: var(--u-btn_wood) 46 fill / 6px stretch; }
+  #app.cabwide #autoBtn { border-image: var(--u-btn_slate) 40 fill / 6px stretch; }
+  #app.cabwide #autoBtn.on:not(.held) { border-image: var(--u-tile_green) 34 fill / 6px stretch; }
   #app.cabwide #wsBtn img, #app.cabwide #autoBtn .bg { display: none; }
   #app.cabwide #wsBtn .t { top: -4px; font-size: 10.5px; line-height: 12px; }
   #app.cabwide #autoBtn .t { left: 14px; right: 0; top: -4px; font-size: 11px; line-height: 13px; }
@@ -231,7 +234,7 @@
 
 
   #card { position: absolute; left: 12px; top: 448px; width: 366px; height: 334px; box-sizing: border-box; border-style: solid; border-width: 11px;
-    border-image: url(assets/panel.png) 30 fill / 11px stretch; color: #2b2017; transform: translateY(430px); transition: transform .22s cubic-bezier(.2,1.2,.4,1); }
+    border-image: var(--u-panel) 30 fill / 11px stretch; color: #2b2017; transform: translateY(430px); transition: transform .22s cubic-bezier(.2,1.2,.4,1); }
   #card.on { transform: none; }
   #card.rar { animation: rarglow 1.2s ease-in-out infinite; }
   @keyframes rarglow { 0%,100% { filter: drop-shadow(0 0 4px var(--c)); } 50% { filter: drop-shadow(0 0 14px var(--c)); } }
@@ -285,7 +288,7 @@
   .modal { position: absolute; inset: 0; background: rgba(5, 8, 16, .62); display: none; }
   .modal.on { display: block; }
   .sheet { position: absolute; left: 16px; width: 358px; box-sizing: border-box; border-style: solid; border-width: 11px;
-    border-image: url(assets/panel.png) 30 fill / 11px stretch; color: #2b2017; padding: 6px 10px 12px; font-size: 14px; }
+    border-image: var(--u-panel) 30 fill / 11px stretch; color: #2b2017; padding: 6px 10px 12px; font-size: 14px; }
   .sheet h2 { margin: 2px 0 8px; font-size: 21px; text-align: center; color: #fff; }
   .sheet .x { position: absolute; right: -2px; top: -2px; width: 34px; height: 34px; font-size: 20px; color: #8a7a62; }
   .sheet .row { display: flex; align-items: center; justify-content: space-between; margin: 6px 0; gap: 8px; }
@@ -401,8 +404,21 @@
   <div id="toast"></div>
   <div id="tut"><div id="tutDim"></div><div id="tutHole"></div><img id="tutHand" src="assets/hand.png" alt=""></div>
 </div>
-<script src="core.js"></script>
-<script src="cab.js"></script>
-<script src="main.js"></script>
+
+<script>
+  (function next(list, tries) {
+    if (!list.length) return;
+    const s = document.createElement('script');
+    s.src = list[0] + (tries ? '?retry=' + tries : '');
+    s.onload = () => next(list.slice(1), 0);
+    s.onerror = () => {
+      s.remove();
+      if (tries < 2) return void setTimeout(() => next(list, tries + 1), 400 * (tries + 1));
+      const m = document.createElement('div'); m.id = 'loadFail'; m.textContent = 'Could not load the game. Tap to try again.';
+      m.onclick = () => location.reload(); document.body.appendChild(m);
+    };
+    document.body.appendChild(s);
+  })(['core.js', 'cab.js', 'main.js'], 0);
+</script>
 </body>
 </html>
